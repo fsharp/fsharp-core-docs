@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="F# Software Foundation; Microsoft; F# Contributors" name="author">
+    <!-- Opengraph properties (https://ogp.me/) -->
+    <meta property="og:site_name" content="FSharp.Core">
+    <meta property="og:title" content="Async.FromBeginEnd (FSharp.Core)" />
+    <meta property="og:url" content="https://fsharp.github.io/fsharp-core-docs/{{fsdocs-source-basename}}.html">
+    <meta property="og:type" content="website" />
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="https://fsharp.github.io/fsharp-core-docs/">
+    <meta name="twitter:title" content="Async.FromBeginEnd (FSharp.Core)">
+    
+    <title>Async.FromBeginEnd (FSharp.Core) | FSharp.Core</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="../img/favicon.ico" rel="icon" sizes="32x32" type="image/png"/>
+    <script type="application/javascript" src="../content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="../content/fsdocs-details-set-expanded.js"></script>
+    <link href="../content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="../content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="api-docs">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/blob/main/License.txt">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/dotnet/fsharp/blob/main/release-notes.md">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/">Source
+                    Repository</a></li>
+                
+                <li class="nav-header">
+  <a href="../reference/index.html">
+    API Reference
+  </a>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-collections.html" title="FSharp.Collections">
+      Collections
+    </a>
+  </span>
+</li>             
+<li class="nav-item active">
+  <span>
+    <a class="nav-link active" href="../reference/fsharp-control.html" title="FSharp.Control">
+      Control
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-core.html" title="FSharp.Core">
+      Core
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-linq.html" title="FSharp.Linq">
+      Linq
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-nativeinterop.html" title="FSharp.NativeInterop">
+      NativeInterop
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-quotations.html" title="FSharp.Quotations">
+      Quotations
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-reflection.html" title="FSharp.Reflection">
+      Reflection
+    </a>
+  </span>
+</li>
+            </ul>
+        </div>
+        <a href="https://fsharp.org">
+            <img alt="Logo" src="../img/logo.png">
+            <strong>FSharp.Core</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/dotnet/fsharp/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/blob/main/License.txt">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/dotnet/fsharp/blob/main/release-notes.md">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/">Source
+            Repository</a></li>
+        
+        <li class="nav-header">
+  <a href="../reference/index.html">
+    API Reference
+  </a>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-collections.html" title="FSharp.Collections">
+      Collections
+    </a>
+  </span>
+</li>             
+<li class="nav-item active">
+  <span>
+    <a class="nav-link active" href="../reference/fsharp-control.html" title="FSharp.Control">
+      Control
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-core.html" title="FSharp.Core">
+      Core
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-linq.html" title="FSharp.Linq">
+      Linq
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-nativeinterop.html" title="FSharp.NativeInterop">
+      NativeInterop
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-quotations.html" title="FSharp.Quotations">
+      Quotations
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-reflection.html" title="FSharp.Reflection">
+      Reflection
+    </a>
+  </span>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        <div>
+  <h2 id="fsharp-control-fsharpasync-frombeginend-overloads" data-fsdocs-heading="1">
+    Async.FromBeginEnd
+  </h2>
+  <p>
+    <a href="../reference/fsharp-control-fsharpasync.html">
+      Back to Async
+    </a>
+  </p>
+  <p class="fsdocs-overload-count">
+    4 overloads
+  </p>
+  <table class="table outer-list fsdocs-member-list">
+    <thead>
+      <tr>
+        <td class="fsdocs-member-list-header">
+          Overload
+        </td>
+        <td class="fsdocs-member-list-header">
+          Description
+          <fsdocs-details-toggle></fsdocs-details-toggle>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1919" data-fsdocs-tip-unique="1919">
+              <p>
+                <a id="FromBeginEnd">
+                  <a href="#FromBeginEnd">
+                    <code><span>Async.FromBeginEnd<span><span>(<span><span class="fsdocs-usage-param">beginAction,</span>&#32;<span class="fsdocs-usage-param">endAction,</span>&#32;<span class="fsdocs-usage-param">?cancelAction</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1919">
+              <div class="member-tooltip">
+                <b>
+                  Async.FromBeginEnd
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      beginAction
+                    </b>
+                    :
+                    <code><span><span><a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+                     - 
+                    The function initiating a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      endAction
+                    </b>
+                    :
+                    <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+                     - 
+                    The function completing a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      ?cancelAction
+                    </b>
+                    :
+                    <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+                     - 
+                    An optional function to be executed when a cancellation is requested.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+                </span>
+                An asynchronous computation wrapping the given Begin/End functions.
+                <br/>
+                Type parameters: 
+                &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    
+  Creates an asynchronous computation in terms of a Begin/End pair of actions in
+  the style used in CLI APIs.
+ 
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2006-2006" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``1\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``1```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              
+ The computation will respond to cancellation while waiting for the completion
+ of the operation. If a cancellation occurs, and <code>cancelAction</code> is specified, then it is
+ executed, and the computation continues to wait for the completion of the operation.
+
+ If <code>cancelAction</code> is not specified, then cancellation causes the computation
+ to stop immediately, and subsequent invocations of the callback are ignored.
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  beginAction
+                </span>
+                :
+                <code><span><span><a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function initiating a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  endAction
+                </span>
+                :
+                <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function completing a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  ?cancelAction
+                </span>
+                :
+                <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  An optional function to be executed when a cancellation is requested.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs">
+                <p>
+                  An asynchronous computation wrapping the given Begin/End functions.
+                </p>
+              </dd>
+            </dl>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1920" data-fsdocs-tip-unique="1920">
+              <p>
+                <a id="FromBeginEnd-2">
+                  <a href="#FromBeginEnd-2">
+                    <code><span>Async.FromBeginEnd<span><span>(<span><span class="fsdocs-usage-param">arg,</span>&#32;<span class="fsdocs-usage-param">beginAction,</span>&#32;<span class="fsdocs-usage-param">endAction,</span>&#32;<span class="fsdocs-usage-param">?cancelAction</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1920">
+              <div class="member-tooltip">
+                <b>
+                  Async.FromBeginEnd
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      arg
+                    </b>
+                    :
+                    <code>'Arg1</code>
+                     - 
+                    The argument for the operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      beginAction
+                    </b>
+                    :
+                    <code><span><span>'Arg1&#32;*&#32;<a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+                     - 
+                    The function initiating a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      endAction
+                    </b>
+                    :
+                    <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+                     - 
+                    The function completing a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      ?cancelAction
+                    </b>
+                    :
+                    <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+                     - 
+                    An optional function to be executed when a cancellation is requested.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+                </span>
+                An asynchronous computation wrapping the given Begin/End functions.
+                <br/>
+                Type parameters: 
+                &#39;Arg1, &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    
+  Creates an asynchronous computation in terms of a Begin/End pair of actions in
+  the style used in .NET 2.0 APIs.
+ 
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2067-2067" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``2\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``2```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              The computation will respond to cancellation while waiting for the completion
+ of the operation. If a cancellation occurs, and <code>cancelAction</code> is specified, then it is
+ executed, and the computation continues to wait for the completion of the operation.
+
+  If <code>cancelAction</code> is not specified, then cancellation causes the computation
+  to stop immediately, and subsequent invocations of the callback are ignored.
+
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  arg
+                </span>
+                :
+                <code>'Arg1</code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The argument for the operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  beginAction
+                </span>
+                :
+                <code><span><span>'Arg1&#32;*&#32;<a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function initiating a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  endAction
+                </span>
+                :
+                <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function completing a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  ?cancelAction
+                </span>
+                :
+                <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  An optional function to be executed when a cancellation is requested.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs">
+                <p>
+                  An asynchronous computation wrapping the given Begin/End functions.
+                </p>
+              </dd>
+            </dl>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1921" data-fsdocs-tip-unique="1921">
+              <p>
+                <a id="FromBeginEnd-3">
+                  <a href="#FromBeginEnd-3">
+                    <code><span>Async.FromBeginEnd<span><span>(<span><span class="fsdocs-usage-param">arg1,</span>&#32;<span class="fsdocs-usage-param">arg2,</span>&#32;<span class="fsdocs-usage-param">beginAction,</span>&#32;<span class="fsdocs-usage-param">endAction,</span>&#32;<span class="fsdocs-usage-param">?cancelAction</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1921">
+              <div class="member-tooltip">
+                <b>
+                  Async.FromBeginEnd
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      arg1
+                    </b>
+                    :
+                    <code>'Arg1</code>
+                     - 
+                    The first argument for the operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      arg2
+                    </b>
+                    :
+                    <code>'Arg2</code>
+                     - 
+                    The second argument for the operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      beginAction
+                    </b>
+                    :
+                    <code><span><span>'Arg1&#32;*&#32;'Arg2&#32;*&#32;<a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+                     - 
+                    The function initiating a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      endAction
+                    </b>
+                    :
+                    <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+                     - 
+                    The function completing a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      ?cancelAction
+                    </b>
+                    :
+                    <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+                     - 
+                    An optional function to be executed when a cancellation is requested.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+                </span>
+                An asynchronous computation wrapping the given Begin/End functions.
+                <br/>
+                Type parameters: 
+                &#39;Arg1, &#39;Arg2, &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    
+ Creates an asynchronous computation in terms of a Begin/End pair of actions in
+ the style used in .NET 2.0 APIs.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2070-2070" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``3\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``3```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              The computation will respond to cancellation while waiting for the completion
+ of the operation. If a cancellation occurs, and <code>cancelAction</code> is specified, then it is
+ executed, and the computation continues to wait for the completion of the operation.
+
+ If <code>cancelAction</code> is not specified, then cancellation causes the computation
+ to stop immediately, and subsequent invocations of the callback are ignored.
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  arg1
+                </span>
+                :
+                <code>'Arg1</code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The first argument for the operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  arg2
+                </span>
+                :
+                <code>'Arg2</code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The second argument for the operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  beginAction
+                </span>
+                :
+                <code><span><span>'Arg1&#32;*&#32;'Arg2&#32;*&#32;<a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function initiating a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  endAction
+                </span>
+                :
+                <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function completing a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  ?cancelAction
+                </span>
+                :
+                <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  An optional function to be executed when a cancellation is requested.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs">
+                <p>
+                  An asynchronous computation wrapping the given Begin/End functions.
+                </p>
+              </dd>
+            </dl>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1922" data-fsdocs-tip-unique="1922">
+              <p>
+                <a id="FromBeginEnd-4">
+                  <a href="#FromBeginEnd-4">
+                    <code><span>Async.FromBeginEnd<span><span>(<span><span class="fsdocs-usage-param">arg1,</span>&#32;<span class="fsdocs-usage-param">arg2,</span>&#32;<span class="fsdocs-usage-param">arg3,</span>&#32;<span class="fsdocs-usage-param">beginAction,</span>&#32;<span class="fsdocs-usage-param">endAction,</span>&#32;<span class="fsdocs-usage-param">?cancelAction</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1922">
+              <div class="member-tooltip">
+                <b>
+                  Async.FromBeginEnd
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      arg1
+                    </b>
+                    :
+                    <code>'Arg1</code>
+                     - 
+                    The first argument for the operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      arg2
+                    </b>
+                    :
+                    <code>'Arg2</code>
+                     - 
+                    The second argument for the operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      arg3
+                    </b>
+                    :
+                    <code>'Arg3</code>
+                     - 
+                    The third argument for the operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      beginAction
+                    </b>
+                    :
+                    <code><span><span>'Arg1&#32;*&#32;'Arg2&#32;*&#32;'Arg3&#32;*&#32;<a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+                     - 
+                    The function initiating a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      endAction
+                    </b>
+                    :
+                    <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+                     - 
+                    The function completing a traditional CLI asynchronous operation.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      ?cancelAction
+                    </b>
+                    :
+                    <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+                     - 
+                    An optional function to be executed when a cancellation is requested.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+                </span>
+                An asynchronous computation wrapping the given Begin/End functions.
+                <br/>
+                Type parameters: 
+                &#39;Arg1, &#39;Arg2, &#39;Arg3, &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation in terms of a Begin/End pair of actions in
+ the style used in .NET 2.0 APIs.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2077-2077" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``4\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.FromBeginEnd``4```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              The computation will respond to cancellation while waiting for the completion
+ of the operation. If a cancellation occurs, and <code>cancelAction</code> is specified, then it is
+ executed, and the computation continues to wait for the completion of the operation.
+
+ If <code>cancelAction</code> is not specified, then cancellation causes the computation
+ to stop immediately, and subsequent invocations of the callback are ignored.
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  arg1
+                </span>
+                :
+                <code>'Arg1</code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The first argument for the operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  arg2
+                </span>
+                :
+                <code>'Arg2</code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The second argument for the operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  arg3
+                </span>
+                :
+                <code>'Arg3</code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The third argument for the operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  beginAction
+                </span>
+                :
+                <code><span><span>'Arg1&#32;*&#32;'Arg2&#32;*&#32;'Arg3&#32;*&#32;<a href="https://learn.microsoft.com/dotnet/api/system.asynccallback">AsyncCallback</a>&#32;*&#32;<a href="../reference/fsharp-core-objnull.html">objnull</a></span>&#32;->&#32;<a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function initiating a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  endAction
+                </span>
+                :
+                <code><span><a href="https://learn.microsoft.com/dotnet/api/system.iasyncresult">IAsyncResult</a>&#32;->&#32;'T</span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The function completing a traditional CLI asynchronous operation.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  ?cancelAction
+                </span>
+                :
+                <code><span><a href="../reference/fsharp-core-unit-0.html">unit</a>&#32;->&#32;<a href="../reference/fsharp-core-unit-0.html">unit</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  An optional function to be executed when a cancellation is requested.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs">
+                <p>
+                  An asynchronous computation wrapping the given Begin/End functions.
+                </p>
+              </dd>
+            </dl>
+          </details>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-2" data-fsdocs-heading="1">
+    <a href="#fsharp-control-fsharpasync-frombeginend-overloads" title="Async.FromBeginEnd">
+      Async.FromBeginEnd
+    </a>
+  </li>
+</ul><style>
+body { timeline-scope: --fsdocs-heading-1, --fsdocs-main; }
+#content [data-fsdocs-heading="1"] { view-timeline-name: --fsdocs-heading-1; }
+#fsdocs-page-menu [data-fsdocs-heading="1"] { animation-timeline: --fsdocs-heading-1, --fsdocs-main; }
+body:has(#content [data-fsdocs-heading="1"]:is(:focus, .fsdocs-hotkey-focus)) #fsdocs-page-menu [data-fsdocs-heading="1"] { --fsdocs-toc-focused: 1; }
+</style>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="../content/fsdocs-tips.js"></script>
+<script type="module" src="../content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="../content/fsdocs-details-toggle.js"></script>
+<script type="module" src="../content/fsdocs-theme.js"></script>
+<script type="module" src="../content/fsdocs-search.js"></script>
+<script type="module" src="../content/fsdocs-copy-button.js"></script>
+<script type="module" src="../content/fsdocs-hotkeys.js"></script>
+
+</body>
+</html>

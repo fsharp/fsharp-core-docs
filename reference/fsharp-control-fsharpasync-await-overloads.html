@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="F# Software Foundation; Microsoft; F# Contributors" name="author">
+    <!-- Opengraph properties (https://ogp.me/) -->
+    <meta property="og:site_name" content="FSharp.Core">
+    <meta property="og:title" content="Async.Await (FSharp.Core)" />
+    <meta property="og:url" content="https://fsharp.github.io/fsharp-core-docs/{{fsdocs-source-basename}}.html">
+    <meta property="og:type" content="website" />
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="https://fsharp.github.io/fsharp-core-docs/">
+    <meta name="twitter:title" content="Async.Await (FSharp.Core)">
+    
+    <title>Async.Await (FSharp.Core) | FSharp.Core</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="../img/favicon.ico" rel="icon" sizes="32x32" type="image/png"/>
+    <script type="application/javascript" src="../content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="../content/fsdocs-details-set-expanded.js"></script>
+    <link href="../content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="../content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="api-docs">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/blob/main/License.txt">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/dotnet/fsharp/blob/main/release-notes.md">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/">Source
+                    Repository</a></li>
+                
+                <li class="nav-header">
+  <a href="../reference/index.html">
+    API Reference
+  </a>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-collections.html" title="FSharp.Collections">
+      Collections
+    </a>
+  </span>
+</li>             
+<li class="nav-item active">
+  <span>
+    <a class="nav-link active" href="../reference/fsharp-control.html" title="FSharp.Control">
+      Control
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-core.html" title="FSharp.Core">
+      Core
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-linq.html" title="FSharp.Linq">
+      Linq
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-nativeinterop.html" title="FSharp.NativeInterop">
+      NativeInterop
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-quotations.html" title="FSharp.Quotations">
+      Quotations
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-reflection.html" title="FSharp.Reflection">
+      Reflection
+    </a>
+  </span>
+</li>
+            </ul>
+        </div>
+        <a href="https://fsharp.org">
+            <img alt="Logo" src="../img/logo.png">
+            <strong>FSharp.Core</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/dotnet/fsharp/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/blob/main/License.txt">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/dotnet/fsharp/blob/main/release-notes.md">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/">Source
+            Repository</a></li>
+        
+        <li class="nav-header">
+  <a href="../reference/index.html">
+    API Reference
+  </a>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-collections.html" title="FSharp.Collections">
+      Collections
+    </a>
+  </span>
+</li>             
+<li class="nav-item active">
+  <span>
+    <a class="nav-link active" href="../reference/fsharp-control.html" title="FSharp.Control">
+      Control
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-core.html" title="FSharp.Core">
+      Core
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-linq.html" title="FSharp.Linq">
+      Linq
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-nativeinterop.html" title="FSharp.NativeInterop">
+      NativeInterop
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-quotations.html" title="FSharp.Quotations">
+      Quotations
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-reflection.html" title="FSharp.Reflection">
+      Reflection
+    </a>
+  </span>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        <div>
+  <h2 id="fsharp-control-fsharpasync-await-overloads" data-fsdocs-heading="1">
+    Async.Await
+  </h2>
+  <p>
+    <a href="../reference/fsharp-control-fsharpasync.html">
+      Back to Async
+    </a>
+  </p>
+  <p class="fsdocs-overload-count">
+    4 overloads
+  </p>
+  <table class="table outer-list fsdocs-member-list">
+    <thead>
+      <tr>
+        <td class="fsdocs-member-list-header">
+          Overload
+        </td>
+        <td class="fsdocs-member-list-header">
+          Description
+          <fsdocs-details-toggle></fsdocs-details-toggle>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1913" data-fsdocs-tip-unique="1913">
+              <p>
+                <a id="Await">
+                  <a href="#Await">
+                    <code><span>Async.Await<span><span>(<span><span class="fsdocs-usage-param">task</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1913">
+              <div class="member-tooltip">
+                <b>
+                  Async.Await
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      task
+                    </b>
+                    :
+                    <code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code>
+                     - 
+                    The <code>ValueTask</code> to await.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<a href="../reference/fsharp-core-unit-0.html">unit</a>&gt;</span></code>
+                </span>
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation that will wait for the given <code>ValueTask</code> to complete.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2264-2264" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.Await\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('`cref:M:Microsoft.FSharp.Control.FSharpAsync.Await`')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              <p>Exceptions are surfaced directly: a task faulted with a single exception raises that
+ exception; only <see cref="T:System.AggregateException" />s carrying multiple inner exceptions are
+ re-raised as-is. For the legacy behavior of uniformly presenting the raw underlying
+ <see cref="T:System.AggregateException" />, use <c>Async.AwaitTask</c>.</p><p>If the task is canceled then <see cref="T:System.Threading.Tasks.TaskCanceledException" /> is raised.</p><p>Note the task may be governed by a different cancellation token than the overall async computation;
+ typically tasks should be wired to the ambient cancellation token obtained via
+ <c>let! ct = Async.CancellationToken</c>, catching <see cref="T:System.Threading.Tasks.TaskCanceledException" />
+ where the overall async is started.</p><p>For the common case where you are running a Task within an Asynchronous Computation,
+ see <c>StartTaskImmediate</c>, which surfaces the ambient <c>CancellationToken</c>
+ so that it can be passed to the Task being started.</p>
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  task
+                </span>
+                :
+                <code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask">ValueTask</a></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The <code>ValueTask</code> to await.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<a href="../reference/fsharp-core-unit-0.html">unit</a>&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs"></dd>
+            </dl>
+            <h5 class="fsdocs-example-header">
+              Example
+            </h5>
+            <p class="fsdocs-example" id="await-valuetask-2">
+              <div class="fsdocs-snippet"><pre class="fssnip highlighted"><code lang="fsharp"> <span class="k">let</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">vt</span> <span class="o">=</span> <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="2" class="id">ValueTask</span><span class="pn">(</span><span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="3" class="id">Task</span><span class="pn">.</span><span class="id">Run</span><span class="pn">(</span><span class="k">fun</span> <span class="pn">(</span><span class="pn">)</span> <span class="k">-&gt;</span> <span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="4" class="id">invalidOp</span> <span class="s">&quot;test&quot;</span><span class="pn">)</span><span class="pn">)</span>
+ <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="5" class="k">async</span> <span class="pn">{</span>
+     <span class="k">try</span>
+         <span class="k">do!</span> <span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="6" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="7" class="id">Await</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="8" class="id">vt</span>
+     <span class="k">with</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="9" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="10" class="id">InvalidOperationException</span> <span class="k">as</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="11" class="fn">e</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="12" class="fn">printn</span> <span class="s">$&quot;Caught: {</span><span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="13" class="fn">e</span><span class="pn">.</span><span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="14" class="id">Message</span><span class="s">}&quot;</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="15" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="16" class="id">AggregateException</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="17" class="fn">printfn</span> <span class="s">&quot;unreachable&quot;</span> <span class="c">// will not match: single exception is unwrapped</span>
+ <span class="pn">}</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="18" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs15" data-fsdocs-tip-unique="19" class="id">RunSynchronously</span>
+</code></pre></div>
+<div popover class="fsdocs-tip" id="fs1"><span class="k">val</span> <span class="fn">vt</span><span class="pn">:</span> <span class="rt">obj</span></div>
+<div popover class="fsdocs-tip" id="fs2"><span class="k">module</span> <span class="m">ValueTask</span><br />from Microsoft.FSharp.Control</div>
+<div popover class="fsdocs-tip" id="fs3"><span class="k">module</span> <span class="m">Task</span><br />from Microsoft.FSharp.Control</div>
+<div popover class="fsdocs-tip" id="fs4"><span class="k">val</span> <span class="fn">invalidOp</span><span class="pn">:</span> <span class="id">message</span><span class="pn">:</span> <span class="rt">string</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs5"><span class="k">val</span> <span class="fn">async</span><span class="pn">:</span> <span class="rt">AsyncBuilder</span></div>
+<div popover class="fsdocs-tip" id="fs6">Multiple items<br /><span class="k">module</span> <span class="m">Async</span><br />from Microsoft.FSharp.Control<br /><br />--------------------<br /><span class="k">type</span> Async <span class="o">=</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AsBeginEnd</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">*</span> <span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitEvent</span><span class="pn">:</span> <span class="id">event</span><span class="pn">:</span> <span class="if">IEvent</span><span class="pn">&lt;</span><span class="ta">&#39;Del</span><span class="pn">,</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span> <span class="o">:&gt;</span> <span class="rt">Delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span><span class="pn">:</span> <span class="k">not null</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitIAsyncResult</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">iar</span><span class="pn">:</span> <span class="if">IAsyncResult</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitTask</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 1 overload<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitWaitHandle</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">waitHandle</span><span class="pn">:</span> <span class="rt">WaitHandle</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">CancelDefaultToken</span><span class="pn">:</span> <span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Catch</span><span class="pn">:</span> <span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">Choice</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">,</span><span class="rt">exn</span><span class="pn">&gt;</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Choice</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">FromBeginEnd</span><span class="pn">:</span> <span class="id">beginAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="id">endAction</span><span class="pn">:</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="k">type</span> Async<span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs7"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">&lt;</span><span class="ta">&#39;TaskLike</span><span class="pn">,</span><span class="ta">&#39;Awaiter</span><span class="pn">,</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">member</span> <span class="fn">GetAwaiter</span> <span class="k">and</span> <span class="ta">&#39;Awaiter</span> <span class="o">:&gt;</span> <span class="m">System.Runtime.CompilerServices.</span><span class="if">ICriticalNotifyCompletion</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">get_IsCompleted</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">GetResult</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="ta">&#39;TaskLike</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs8"><span class="k">namespace</span> <span class="m">System</span></div>
+<div popover class="fsdocs-tip" id="fs9">Multiple items<br /><em>The exception that is thrown when a method call is invalid for the object&#39;s current state.</em><br /><span class="k">type</span> <span class="rt">InvalidOperationException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">SystemException</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 2 overloads<br /><br />--------------------<br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs10"><span class="k">val</span> <span class="id">e</span><span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs11"><span class="k">val</span> <span class="fn">printn</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="rt">unit</span></div>
+<div popover class="fsdocs-tip" id="fs12"><em>Gets a message that describes the current exception.<br /><br />returns: The error message that explains the reason for the exception, or an empty string (&quot;&quot;).</em><br />property <span class="m">System.</span><span class="rt">Exception</span><span class="pn">.</span><span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span> <span class="k">with</span> get</div>
+<div popover class="fsdocs-tip" id="fs13">Multiple items<br /><em>Represents one or more errors that occur during application execution.</em><br /><span class="k">type</span> <span class="rt">AggregateException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 6 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">Flatten</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">AggregateException</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetBaseException</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetObjectData</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">info</span><span class="pn">:</span> <span class="rt">SerializationInfo</span> <span class="o">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">context</span><span class="pn">:</span> <span class="vt">StreamingContext</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">Handle</span><span class="pn">:</span> <span class="id">predicate</span><span class="pn">:</span> <span class="rt">Func</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">,</span><span class="vt">bool</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">ToString</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">string</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">InnerExceptions</span><span class="pn">:</span> <span class="rt">ReadOnlyCollection</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span><br /><br />--------------------<br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span></div>
+<div popover class="fsdocs-tip" id="fs14"><span class="k">val</span> <span class="fn">printfn</span><span class="pn">:</span> <span class="id">format</span><span class="pn">:</span> <span class="m">Printf.</span><span class="rt">TextWriterFormat</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs15"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">RunSynchronously</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">timeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="ta">&#39;T</span></div>
+
+
+ Prints <code>Caught: test</code>.
+ 
+            </p>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1914" data-fsdocs-tip-unique="1914">
+              <p>
+                <a id="Await-2">
+                  <a href="#Await-2">
+                    <code><span>Async.Await<span><span>(<span><span class="fsdocs-usage-param">task</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1914">
+              <div class="member-tooltip">
+                <b>
+                  Async.Await
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      task
+                    </b>
+                    :
+                    <code><span><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;'T&gt;</span></code>
+                     - 
+                    The <code>ValueTask</code> to await.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+                </span>
+                <br/>
+                Type parameters: 
+                &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation that will wait for the given <code>ValueTask</code> to complete and return
+ its result.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2258-2258" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.Await``1\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.Await``1```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              <p>Exceptions are surfaced directly: a task faulted with a single exception raises that
+ exception; only <see cref="T:System.AggregateException" />s carrying multiple inner exceptions are
+ re-raised as-is. For the legacy behavior of uniformly presenting the raw underlying
+ <see cref="T:System.AggregateException" />, use <c>Async.AwaitTask</c>.</p><p>If the task is canceled then <see cref="T:System.Threading.Tasks.TaskCanceledException" /> is raised.</p><p>Note the task may be governed by a different cancellation token than the overall async computation;
+ typically tasks should be wired to the ambient cancellation token obtained via
+ <c>let! ct = Async.CancellationToken</c>, catching <see cref="T:System.Threading.Tasks.TaskCanceledException" />
+ where the overall async is started.</p><p>For the common case where you are running a Task within an Asynchronous Computation,
+ see <c>StartTaskImmediate</c>, which surfaces the ambient <c>CancellationToken</c>
+ so that it can be passed to the Task being started.</p>
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  task
+                </span>
+                :
+                <code><span><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.valuetask-1">ValueTask</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The <code>ValueTask</code> to await.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs"></dd>
+            </dl>
+            <h5 class="fsdocs-example-header">
+              Example
+            </h5>
+            <p class="fsdocs-example" id="await-valuetask-1">
+              <div class="fsdocs-snippet"><pre class="fssnip highlighted"><code lang="fsharp"> <span class="k">let</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">vt</span> <span class="o">=</span> <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="2" class="id">ValueTask</span><span class="pn">&lt;</span><span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="3" class="id">int</span><span class="pn">&gt;</span><span class="pn">(</span><span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="4" class="id">Task</span><span class="pn">.</span><span class="id">Run</span><span class="pn">(</span><span class="k">fun</span> <span class="pn">(</span><span class="pn">)</span> <span class="k">-&gt;</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="5" class="id">invalidOp</span> <span class="s">&quot;test&quot;</span><span class="pn">;</span> <span class="n">42</span><span class="pn">)</span><span class="pn">)</span>
+ <span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="6" class="k">async</span> <span class="pn">{</span>
+     <span class="k">try</span>
+         <span class="k">let!</span> <span class="id">_</span> <span class="o">=</span> <span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="7" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="8" class="id">Await</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="9" class="id">vt</span>
+         <span class="pn">(</span><span class="pn">)</span>
+     <span class="k">with</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="10" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="11" class="id">InvalidOperationException</span> <span class="k">as</span> <span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="12" class="fn">e</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="13" class="fn">printn</span> <span class="s">$&quot;Caught: {</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="14" class="fn">e</span><span class="pn">.</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="15" class="id">Message</span><span class="s">}&quot;</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="16" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="17" class="id">AggregateException</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs15" data-fsdocs-tip-unique="18" class="fn">printfn</span> <span class="s">&quot;unreachable&quot;</span> <span class="c">// will not match: single exception is unwrapped</span>
+ <span class="pn">}</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="19" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs16" data-fsdocs-tip-unique="20" class="id">RunSynchronously</span>
+</code></pre></div>
+<div popover class="fsdocs-tip" id="fs1"><span class="k">val</span> <span class="fn">vt</span><span class="pn">:</span> <span class="rt">obj</span></div>
+<div popover class="fsdocs-tip" id="fs2"><span class="k">module</span> <span class="m">ValueTask</span><br />from Microsoft.FSharp.Control</div>
+<div popover class="fsdocs-tip" id="fs3">Multiple items<br /><span class="k">val</span> <span class="fn">int</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="vt">int</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">member</span> <span class="fn">op_Explicit</span><span class="pn">)</span><br /><br />--------------------<br /><span class="k">type</span> int <span class="o">=</span> <span class="vt">int32</span><br /><br />--------------------<br /><span class="k">type</span> int<span class="pn">&lt;</span><span class="ta">&#39;Measure</span><span class="pn">&gt;</span> <span class="o">=</span><br />&#160;&#160;<span class="vt">int</span></div>
+<div popover class="fsdocs-tip" id="fs4"><span class="k">module</span> <span class="m">Task</span><br />from Microsoft.FSharp.Control</div>
+<div popover class="fsdocs-tip" id="fs5"><span class="k">val</span> <span class="fn">invalidOp</span><span class="pn">:</span> <span class="id">message</span><span class="pn">:</span> <span class="rt">string</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs6"><span class="k">val</span> <span class="fn">async</span><span class="pn">:</span> <span class="rt">AsyncBuilder</span></div>
+<div popover class="fsdocs-tip" id="fs7">Multiple items<br /><span class="k">module</span> <span class="m">Async</span><br />from Microsoft.FSharp.Control<br /><br />--------------------<br /><span class="k">type</span> Async <span class="o">=</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AsBeginEnd</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">*</span> <span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitEvent</span><span class="pn">:</span> <span class="id">event</span><span class="pn">:</span> <span class="if">IEvent</span><span class="pn">&lt;</span><span class="ta">&#39;Del</span><span class="pn">,</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span> <span class="o">:&gt;</span> <span class="rt">Delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span><span class="pn">:</span> <span class="k">not null</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitIAsyncResult</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">iar</span><span class="pn">:</span> <span class="if">IAsyncResult</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitTask</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 1 overload<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitWaitHandle</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">waitHandle</span><span class="pn">:</span> <span class="rt">WaitHandle</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">CancelDefaultToken</span><span class="pn">:</span> <span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Catch</span><span class="pn">:</span> <span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">Choice</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">,</span><span class="rt">exn</span><span class="pn">&gt;</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Choice</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">FromBeginEnd</span><span class="pn">:</span> <span class="id">beginAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="id">endAction</span><span class="pn">:</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="k">type</span> Async<span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs8"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">&lt;</span><span class="ta">&#39;TaskLike</span><span class="pn">,</span><span class="ta">&#39;Awaiter</span><span class="pn">,</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">member</span> <span class="fn">GetAwaiter</span> <span class="k">and</span> <span class="ta">&#39;Awaiter</span> <span class="o">:&gt;</span> <span class="m">System.Runtime.CompilerServices.</span><span class="if">ICriticalNotifyCompletion</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">get_IsCompleted</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">GetResult</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="ta">&#39;TaskLike</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs9"><span class="k">namespace</span> <span class="m">System</span></div>
+<div popover class="fsdocs-tip" id="fs10">Multiple items<br /><em>The exception that is thrown when a method call is invalid for the object&#39;s current state.</em><br /><span class="k">type</span> <span class="rt">InvalidOperationException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">SystemException</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 2 overloads<br /><br />--------------------<br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs11"><span class="k">val</span> <span class="id">e</span><span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs12"><span class="k">val</span> <span class="fn">printn</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="rt">unit</span></div>
+<div popover class="fsdocs-tip" id="fs13"><em>Gets a message that describes the current exception.<br /><br />returns: The error message that explains the reason for the exception, or an empty string (&quot;&quot;).</em><br />property <span class="m">System.</span><span class="rt">Exception</span><span class="pn">.</span><span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span> <span class="k">with</span> get</div>
+<div popover class="fsdocs-tip" id="fs14">Multiple items<br /><em>Represents one or more errors that occur during application execution.</em><br /><span class="k">type</span> <span class="rt">AggregateException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 6 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">Flatten</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">AggregateException</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetBaseException</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetObjectData</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">info</span><span class="pn">:</span> <span class="rt">SerializationInfo</span> <span class="o">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">context</span><span class="pn">:</span> <span class="vt">StreamingContext</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">Handle</span><span class="pn">:</span> <span class="id">predicate</span><span class="pn">:</span> <span class="rt">Func</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">,</span><span class="vt">bool</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">ToString</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">string</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">InnerExceptions</span><span class="pn">:</span> <span class="rt">ReadOnlyCollection</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span><br /><br />--------------------<br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span></div>
+<div popover class="fsdocs-tip" id="fs15"><span class="k">val</span> <span class="fn">printfn</span><span class="pn">:</span> <span class="id">format</span><span class="pn">:</span> <span class="m">Printf.</span><span class="rt">TextWriterFormat</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs16"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">RunSynchronously</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">timeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="ta">&#39;T</span></div>
+
+
+ Prints <code>Caught: test</code>.
+ 
+            </p>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1915" data-fsdocs-tip-unique="1915">
+              <p>
+                <a id="Await-3">
+                  <a href="#Await-3">
+                    <code><span>Async.Await<span><span>(<span><span class="fsdocs-usage-param">task</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1915">
+              <div class="member-tooltip">
+                <b>
+                  Async.Await
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      task
+                    </b>
+                    :
+                    <code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code>
+                     - 
+                    The task to await.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<a href="../reference/fsharp-core-unit-0.html">unit</a>&gt;</span></code>
+                </span>
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation that will wait for the given task to complete.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2254-2254" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.Await\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('`cref:M:Microsoft.FSharp.Control.FSharpAsync.Await`')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              <p>Exceptions are surfaced directly: a task faulted with a single exception raises that
+ exception; only <see cref="T:System.AggregateException" />s carrying multiple inner exceptions are
+ re-raised as-is. For the legacy behavior of uniformly presenting the raw underlying
+ <see cref="T:System.AggregateException" />, use <c>Async.AwaitTask</c>.</p><p>If the task is canceled then <see cref="T:System.Threading.Tasks.TaskCanceledException" /> is raised.</p><p>Note the task may be governed by a different cancellation token than the overall async computation;
+ typically tasks should be wired to the ambient cancellation token obtained via
+ <c>let! ct = Async.CancellationToken</c>, catching <see cref="T:System.Threading.Tasks.TaskCanceledException" />
+ where the overall async is started.</p><p>For the common case where you are running a Task within an Asynchronous Computation,
+ see <c>StartTaskImmediate</c>, which surfaces the ambient <c>CancellationToken</c>
+ so that it can be passed to the Task being started.</p>
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  task
+                </span>
+                :
+                <code><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task">Task</a></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The task to await.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<a href="../reference/fsharp-core-unit-0.html">unit</a>&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs"></dd>
+            </dl>
+            <h5 class="fsdocs-example-header">
+              Example
+            </h5>
+            <p class="fsdocs-example" id="await-task-2">
+              <div class="fsdocs-snippet"><pre class="fssnip highlighted"><code lang="fsharp"> <span class="k">let</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">t</span> <span class="o">=</span> <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="2" class="id">Task</span><span class="pn">.</span><span class="id">Run</span><span class="pn">(</span><span class="k">fun</span> <span class="pn">(</span><span class="pn">)</span> <span class="k">-&gt;</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="3" class="id">invalidOp</span> <span class="s">&quot;test&quot;</span><span class="pn">)</span>
+ <span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="4" class="k">async</span> <span class="pn">{</span>
+     <span class="k">try</span>
+         <span class="k">do!</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="5" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="6" class="id">Await</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="7" class="id">t</span>
+     <span class="k">with</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="8" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="9" class="id">InvalidOperationException</span> <span class="k">as</span> <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="10" class="fn">e</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="11" class="fn">printn</span> <span class="s">$&quot;Caught: {</span><span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="12" class="fn">e</span><span class="pn">.</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="13" class="id">Message</span><span class="s">}&quot;</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="14" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="15" class="id">AggregateException</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="16" class="fn">printfn</span> <span class="s">&quot;unreachable&quot;</span> <span class="c">// will not match: single exception is unwrapped</span>
+ <span class="pn">}</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="17" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="18" class="id">RunSynchronously</span>
+</code></pre></div>
+<div popover class="fsdocs-tip" id="fs1"><span class="k">val</span> <span class="fn">t</span><span class="pn">:</span> <span class="rt">obj</span></div>
+<div popover class="fsdocs-tip" id="fs2"><span class="k">module</span> <span class="m">Task</span><br />from Microsoft.FSharp.Control</div>
+<div popover class="fsdocs-tip" id="fs3"><span class="k">val</span> <span class="fn">invalidOp</span><span class="pn">:</span> <span class="id">message</span><span class="pn">:</span> <span class="rt">string</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs4"><span class="k">val</span> <span class="fn">async</span><span class="pn">:</span> <span class="rt">AsyncBuilder</span></div>
+<div popover class="fsdocs-tip" id="fs5">Multiple items<br /><span class="k">module</span> <span class="m">Async</span><br />from Microsoft.FSharp.Control<br /><br />--------------------<br /><span class="k">type</span> Async <span class="o">=</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AsBeginEnd</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">*</span> <span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitEvent</span><span class="pn">:</span> <span class="id">event</span><span class="pn">:</span> <span class="if">IEvent</span><span class="pn">&lt;</span><span class="ta">&#39;Del</span><span class="pn">,</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span> <span class="o">:&gt;</span> <span class="rt">Delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span><span class="pn">:</span> <span class="k">not null</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitIAsyncResult</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">iar</span><span class="pn">:</span> <span class="if">IAsyncResult</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitTask</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 1 overload<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitWaitHandle</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">waitHandle</span><span class="pn">:</span> <span class="rt">WaitHandle</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">CancelDefaultToken</span><span class="pn">:</span> <span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Catch</span><span class="pn">:</span> <span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">Choice</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">,</span><span class="rt">exn</span><span class="pn">&gt;</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Choice</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">FromBeginEnd</span><span class="pn">:</span> <span class="id">beginAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="id">endAction</span><span class="pn">:</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="k">type</span> Async<span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs6"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">&lt;</span><span class="ta">&#39;TaskLike</span><span class="pn">,</span><span class="ta">&#39;Awaiter</span><span class="pn">,</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">member</span> <span class="fn">GetAwaiter</span> <span class="k">and</span> <span class="ta">&#39;Awaiter</span> <span class="o">:&gt;</span> <span class="m">System.Runtime.CompilerServices.</span><span class="if">ICriticalNotifyCompletion</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">get_IsCompleted</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">GetResult</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="ta">&#39;TaskLike</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs7"><span class="k">namespace</span> <span class="m">System</span></div>
+<div popover class="fsdocs-tip" id="fs8">Multiple items<br /><em>The exception that is thrown when a method call is invalid for the object&#39;s current state.</em><br /><span class="k">type</span> <span class="rt">InvalidOperationException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">SystemException</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 2 overloads<br /><br />--------------------<br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs9"><span class="k">val</span> <span class="id">e</span><span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs10"><span class="k">val</span> <span class="fn">printn</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="rt">unit</span></div>
+<div popover class="fsdocs-tip" id="fs11"><em>Gets a message that describes the current exception.<br /><br />returns: The error message that explains the reason for the exception, or an empty string (&quot;&quot;).</em><br />property <span class="m">System.</span><span class="rt">Exception</span><span class="pn">.</span><span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span> <span class="k">with</span> get</div>
+<div popover class="fsdocs-tip" id="fs12">Multiple items<br /><em>Represents one or more errors that occur during application execution.</em><br /><span class="k">type</span> <span class="rt">AggregateException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 6 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">Flatten</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">AggregateException</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetBaseException</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetObjectData</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">info</span><span class="pn">:</span> <span class="rt">SerializationInfo</span> <span class="o">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">context</span><span class="pn">:</span> <span class="vt">StreamingContext</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">Handle</span><span class="pn">:</span> <span class="id">predicate</span><span class="pn">:</span> <span class="rt">Func</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">,</span><span class="vt">bool</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">ToString</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">string</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">InnerExceptions</span><span class="pn">:</span> <span class="rt">ReadOnlyCollection</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span><br /><br />--------------------<br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span></div>
+<div popover class="fsdocs-tip" id="fs13"><span class="k">val</span> <span class="fn">printfn</span><span class="pn">:</span> <span class="id">format</span><span class="pn">:</span> <span class="m">Printf.</span><span class="rt">TextWriterFormat</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs14"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">RunSynchronously</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">timeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="ta">&#39;T</span></div>
+
+
+ Prints <code>Caught: test</code>. The <code>AggregateException</code> branch is not reached because a
+ single-inner exception is unwrapped. Contrast with <code>Async.AwaitTask</code>.
+ 
+            </p>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1916" data-fsdocs-tip-unique="1916">
+              <p>
+                <a id="Await-4">
+                  <a href="#Await-4">
+                    <code><span>Async.Await<span><span>(<span><span class="fsdocs-usage-param">task</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1916">
+              <div class="member-tooltip">
+                <b>
+                  Async.Await
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      task
+                    </b>
+                    :
+                    <code><span><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;'T&gt;</span></code>
+                     - 
+                    The task to await.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+                </span>
+                <br/>
+                Type parameters: 
+                &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation that will wait for the given task to complete and return
+ its result.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L2251-2251" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.Await``1\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.Await``1```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              <p>Exceptions are surfaced directly: a task faulted with a single exception raises that
+ exception; only <see cref="T:System.AggregateException" />s carrying multiple inner exceptions are
+ re-raised as-is. For the legacy behavior of uniformly presenting the raw underlying
+ <see cref="T:System.AggregateException" />, use <c>Async.AwaitTask</c>.</p><p>If the task is canceled then <see cref="T:System.Threading.Tasks.TaskCanceledException" /> is raised.</p><p>Note the task may be governed by a different cancellation token than the overall async computation;
+ typically tasks should be wired to the ambient cancellation token obtained via
+ <c>let! ct = Async.CancellationToken</c>, catching <see cref="T:System.Threading.Tasks.TaskCanceledException" />
+ where the overall async is started.</p><p>For the common case where you are running a Task within an Asynchronous Computation,
+ see <c>StartTaskImmediate</c>, which surfaces the ambient <c>CancellationToken</c>
+ so that it can be passed to the Task being started.</p>
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  task
+                </span>
+                :
+                <code><span><a href="https://learn.microsoft.com/dotnet/api/system.threading.tasks.task-1">Task</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The task to await.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs"></dd>
+            </dl>
+            <h5 class="fsdocs-example-header">
+              Example
+            </h5>
+            <p class="fsdocs-example" id="await-task-1">
+              <div class="fsdocs-snippet"><pre class="fssnip highlighted"><code lang="fsharp"> <span class="k">let</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">t</span> <span class="o">=</span> <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="2" class="id">Task</span><span class="pn">.</span><span class="id">Run</span><span class="pn">(</span><span class="k">fun</span> <span class="pn">(</span><span class="pn">)</span> <span class="k">-&gt;</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="3" class="id">invalidOp</span> <span class="s">&quot;test&quot;</span><span class="pn">;</span> <span class="n">42</span><span class="pn">)</span>
+ <span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="4" class="k">async</span> <span class="pn">{</span>
+     <span class="k">try</span>
+         <span class="k">let!</span> <span class="id">_</span> <span class="o">=</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="5" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="6" class="id">Await</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="7" class="id">t</span>
+         <span class="pn">(</span><span class="pn">)</span>
+     <span class="k">with</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="8" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="9" class="id">InvalidOperationException</span> <span class="k">as</span> <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="10" class="fn">e</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="11" class="fn">printn</span> <span class="s">$&quot;Caught: {</span><span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="12" class="fn">e</span><span class="pn">.</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="13" class="id">Message</span><span class="s">}&quot;</span>
+     <span class="pn">|</span> <span class="o">:?</span> <span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="14" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="15" class="id">AggregateException</span> <span class="k">-&gt;</span>
+         <span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="16" class="fn">printfn</span> <span class="s">&quot;unreachable&quot;</span> <span class="c">// will not match: single exception is unwrapped</span>
+ <span class="pn">}</span> <span class="o">|&gt;</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="17" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="18" class="id">RunSynchronously</span>
+</code></pre></div>
+<div popover class="fsdocs-tip" id="fs1"><span class="k">val</span> <span class="fn">t</span><span class="pn">:</span> <span class="rt">obj</span></div>
+<div popover class="fsdocs-tip" id="fs2"><span class="k">module</span> <span class="m">Task</span><br />from Microsoft.FSharp.Control</div>
+<div popover class="fsdocs-tip" id="fs3"><span class="k">val</span> <span class="fn">invalidOp</span><span class="pn">:</span> <span class="id">message</span><span class="pn">:</span> <span class="rt">string</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs4"><span class="k">val</span> <span class="fn">async</span><span class="pn">:</span> <span class="rt">AsyncBuilder</span></div>
+<div popover class="fsdocs-tip" id="fs5">Multiple items<br /><span class="k">module</span> <span class="m">Async</span><br />from Microsoft.FSharp.Control<br /><br />--------------------<br /><span class="k">type</span> Async <span class="o">=</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AsBeginEnd</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">*</span> <span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitEvent</span><span class="pn">:</span> <span class="id">event</span><span class="pn">:</span> <span class="if">IEvent</span><span class="pn">&lt;</span><span class="ta">&#39;Del</span><span class="pn">,</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span> <span class="o">:&gt;</span> <span class="rt">Delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span><span class="pn">:</span> <span class="k">not null</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitIAsyncResult</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">iar</span><span class="pn">:</span> <span class="if">IAsyncResult</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitTask</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 1 overload<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitWaitHandle</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">waitHandle</span><span class="pn">:</span> <span class="rt">WaitHandle</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">CancelDefaultToken</span><span class="pn">:</span> <span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Catch</span><span class="pn">:</span> <span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">Choice</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">,</span><span class="rt">exn</span><span class="pn">&gt;</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Choice</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">FromBeginEnd</span><span class="pn">:</span> <span class="id">beginAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="id">endAction</span><span class="pn">:</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="k">type</span> Async<span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs6"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">&lt;</span><span class="ta">&#39;TaskLike</span><span class="pn">,</span><span class="ta">&#39;Awaiter</span><span class="pn">,</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">member</span> <span class="fn">GetAwaiter</span> <span class="k">and</span> <span class="ta">&#39;Awaiter</span> <span class="o">:&gt;</span> <span class="m">System.Runtime.CompilerServices.</span><span class="if">ICriticalNotifyCompletion</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">get_IsCompleted</span> <span class="k">and</span> <span class="k">member</span> <span class="fn">GetResult</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="ta">&#39;TaskLike</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="vt">ValueTask</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs7"><span class="k">namespace</span> <span class="m">System</span></div>
+<div popover class="fsdocs-tip" id="fs8">Multiple items<br /><em>The exception that is thrown when a method call is invalid for the object&#39;s current state.</em><br /><span class="k">type</span> <span class="rt">InvalidOperationException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">SystemException</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 2 overloads<br /><br />--------------------<br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span><br /><span class="m">System.</span><span class="rt">InvalidOperationException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs9"><span class="k">val</span> <span class="id">e</span><span class="pn">:</span> <span class="m">System.</span><span class="rt">InvalidOperationException</span></div>
+<div popover class="fsdocs-tip" id="fs10"><span class="k">val</span> <span class="fn">printn</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="rt">unit</span></div>
+<div popover class="fsdocs-tip" id="fs11"><em>Gets a message that describes the current exception.<br /><br />returns: The error message that explains the reason for the exception, or an empty string (&quot;&quot;).</em><br />property <span class="m">System.</span><span class="rt">Exception</span><span class="pn">.</span><span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span> <span class="k">with</span> get</div>
+<div popover class="fsdocs-tip" id="fs12">Multiple items<br /><em>Represents one or more errors that occur during application execution.</em><br /><span class="k">type</span> <span class="rt">AggregateException</span> <span class="o">=</span><br />&#160;&#160;<span class="k">inherit</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 6 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">Flatten</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">AggregateException</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetBaseException</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">exn</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">GetObjectData</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">info</span><span class="pn">:</span> <span class="rt">SerializationInfo</span> <span class="o">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">context</span><span class="pn">:</span> <span class="vt">StreamingContext</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">Handle</span><span class="pn">:</span> <span class="id">predicate</span><span class="pn">:</span> <span class="rt">Func</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">,</span><span class="vt">bool</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">ToString</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">string</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">InnerExceptions</span><span class="pn">:</span> <span class="rt">ReadOnlyCollection</span><span class="pn">&lt;</span><span class="rt">exn</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">member</span> <span class="prop">Message</span><span class="pn">:</span> <span class="rt">string</span><br /><br />--------------------<br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">seq</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerException</span><span class="pn">:</span> <span class="rt">exn</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span><br /><span class="m">System.</span><span class="rt">AggregateException</span><span class="pn">(</span><span class="id">message</span><span class="pn">:</span> <span class="rt">string</span><span class="pn">,</span> <span class="id">innerExceptions</span><span class="pn">:</span> <span class="rt">exn</span> <span class="rt">array</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">AggregateException</span></div>
+<div popover class="fsdocs-tip" id="fs13"><span class="k">val</span> <span class="fn">printfn</span><span class="pn">:</span> <span class="id">format</span><span class="pn">:</span> <span class="m">Printf.</span><span class="rt">TextWriterFormat</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span></div>
+<div popover class="fsdocs-tip" id="fs14"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">RunSynchronously</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">timeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="ta">&#39;T</span></div>
+
+
+ Prints <code>Caught: test</code>. The <code>AggregateException</code> branch is not reached because a
+ single-inner exception is unwrapped. Contrast with <code>Async.AwaitTask</code>.
+ 
+            </p>
+          </details>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-2" data-fsdocs-heading="1">
+    <a href="#fsharp-control-fsharpasync-await-overloads" title="Async.Await">
+      Async.Await
+    </a>
+  </li>
+</ul><style>
+body { timeline-scope: --fsdocs-heading-1, --fsdocs-main; }
+#content [data-fsdocs-heading="1"] { view-timeline-name: --fsdocs-heading-1; }
+#fsdocs-page-menu [data-fsdocs-heading="1"] { animation-timeline: --fsdocs-heading-1, --fsdocs-main; }
+body:has(#content [data-fsdocs-heading="1"]:is(:focus, .fsdocs-hotkey-focus)) #fsdocs-page-menu [data-fsdocs-heading="1"] { --fsdocs-toc-focused: 1; }
+</style>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="../content/fsdocs-tips.js"></script>
+<script type="module" src="../content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="../content/fsdocs-details-toggle.js"></script>
+<script type="module" src="../content/fsdocs-theme.js"></script>
+<script type="module" src="../content/fsdocs-search.js"></script>
+<script type="module" src="../content/fsdocs-copy-button.js"></script>
+<script type="module" src="../content/fsdocs-hotkeys.js"></script>
+
+</body>
+</html>

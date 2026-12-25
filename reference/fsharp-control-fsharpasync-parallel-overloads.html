@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+    <meta charset="UTF-8">
+    <meta content="IE=edge" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="F# Software Foundation; Microsoft; F# Contributors" name="author">
+    <!-- Opengraph properties (https://ogp.me/) -->
+    <meta property="og:site_name" content="FSharp.Core">
+    <meta property="og:title" content="Async.Parallel (FSharp.Core)" />
+    <meta property="og:url" content="https://fsharp.github.io/fsharp-core-docs/{{fsdocs-source-basename}}.html">
+    <meta property="og:type" content="website" />
+    <!-- Twitter cards (https://developer.twitter.com/en/docs/twitter-for-websites/cards/overview/summary-card-with-large-image) -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="https://fsharp.github.io/fsharp-core-docs/">
+    <meta name="twitter:title" content="Async.Parallel (FSharp.Core)">
+    
+    <title>Async.Parallel (FSharp.Core) | FSharp.Core</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="../img/favicon.ico" rel="icon" sizes="32x32" type="image/png"/>
+    <script type="application/javascript" src="../content/fsdocs-theme-set-dark.js"></script>
+    <script type="application/javascript" src="../content/fsdocs-details-set-expanded.js"></script>
+    <link href="../content/fsdocs-default.css" rel="stylesheet" type="text/css"/>
+    <link href="../content/fsdocs-theme.css" rel="stylesheet" type="text/css"/>
+    
+    
+</head>
+<body class="api-docs">
+<header>
+    <div class="start">
+        <div id="menu-toggle">
+            <iconify-icon class="icon closed" height="22" icon="eva:menu-fill" width="22"></iconify-icon>
+            <iconify-icon class="icon open" height="22" icon="mi:close" width="22"></iconify-icon>
+            <input type="checkbox" name="mobile-menu" />
+            <ul class="menu">
+                <li class="nav-header">Links</li>
+                <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/blob/main/License.txt">License</a>
+                </li>
+                <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                        href="https://github.com/dotnet/fsharp/blob/main/release-notes.md">Release
+                    Notes</a></li>
+                <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/">Source
+                    Repository</a></li>
+                
+                <li class="nav-header">
+  <a href="../reference/index.html">
+    API Reference
+  </a>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-collections.html" title="FSharp.Collections">
+      Collections
+    </a>
+  </span>
+</li>             
+<li class="nav-item active">
+  <span>
+    <a class="nav-link active" href="../reference/fsharp-control.html" title="FSharp.Control">
+      Control
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-core.html" title="FSharp.Core">
+      Core
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-linq.html" title="FSharp.Linq">
+      Linq
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-nativeinterop.html" title="FSharp.NativeInterop">
+      NativeInterop
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-quotations.html" title="FSharp.Quotations">
+      Quotations
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-reflection.html" title="FSharp.Reflection">
+      Reflection
+    </a>
+  </span>
+</li>
+            </ul>
+        </div>
+        <a href="https://fsharp.org">
+            <img alt="Logo" src="../img/logo.png">
+            <strong>FSharp.Core</strong>
+        </a>
+    </div>
+    <div class="end">
+        <a href="https://github.com/dotnet/fsharp/" target="_blank">
+            <iconify-icon icon="uil:github" width="26" height="26"></iconify-icon>
+        </a>
+        <iconify-icon id="search-btn" icon="carbon:search" class="search" width="24" height="24"></iconify-icon>
+        <fsdocs-theme-toggle></fsdocs-theme-toggle>
+    </div>
+</header>
+<aside id="fsdocs-main-menu">
+    <ul class="menu">
+        <li class="nav-header">Links</li>
+        <li class="license-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/blob/main/License.txt">License</a>
+        </li>
+        <li class="release-notes-menu-item builtin-menu-item nav-item"><a class="nav-link"
+                                href="https://github.com/dotnet/fsharp/blob/main/release-notes.md">Release
+            Notes</a></li>
+        <li class="repository-menu-item builtin-menu-item nav-item"><a class="nav-link" href="https://github.com/dotnet/fsharp/">Source
+            Repository</a></li>
+        
+        <li class="nav-header">
+  <a href="../reference/index.html">
+    API Reference
+  </a>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-collections.html" title="FSharp.Collections">
+      Collections
+    </a>
+  </span>
+</li>             
+<li class="nav-item active">
+  <span>
+    <a class="nav-link active" href="../reference/fsharp-control.html" title="FSharp.Control">
+      Control
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-core.html" title="FSharp.Core">
+      Core
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-linq.html" title="FSharp.Linq">
+      Linq
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-nativeinterop.html" title="FSharp.NativeInterop">
+      NativeInterop
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-quotations.html" title="FSharp.Quotations">
+      Quotations
+    </a>
+  </span>
+</li>             
+<li class="nav-item">
+  <span>
+    <a class="nav-link" href="../reference/fsharp-reflection.html" title="FSharp.Reflection">
+      Reflection
+    </a>
+  </span>
+</li>
+    </ul>
+</aside>
+<main>
+    <div id="content">
+        <div>
+  <h2 id="fsharp-control-fsharpasync-parallel-overloads" data-fsdocs-heading="1">
+    Async.Parallel
+  </h2>
+  <p>
+    <a href="../reference/fsharp-control-fsharpasync.html">
+      Back to Async
+    </a>
+  </p>
+  <p class="fsdocs-overload-count">
+    2 overloads
+  </p>
+  <table class="table outer-list fsdocs-member-list">
+    <thead>
+      <tr>
+        <td class="fsdocs-member-list-header">
+          Overload
+        </td>
+        <td class="fsdocs-member-list-header">
+          Description
+          <fsdocs-details-toggle></fsdocs-details-toggle>
+        </td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1923" data-fsdocs-tip-unique="1923">
+              <p>
+                <a id="Parallel">
+                  <a href="#Parallel">
+                    <code><span>Async.Parallel<span><span>(<span><span class="fsdocs-usage-param">computations</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1923">
+              <div class="member-tooltip">
+                <b>
+                  Async.Parallel
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      computations
+                    </b>
+                    :
+                    <code><span><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span>&#32;<a href="../reference/fsharp-collections-seq-1.html">seq</a></span></code>
+                     - 
+                    A sequence of distinct computations to be parallelized.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<span>'T&#32;<a href="../reference/fsharp-core-array-1.html">array</a></span>&gt;</span></code>
+                </span>
+                A computation that returns an array of values from the sequence of input computations.
+                <br/>
+                Type parameters: 
+                &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation that executes all the given asynchronous computations,
+ initially queueing each as work items and using a fork/join pattern.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L1574-1574" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.Parallel``1\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.Parallel``1```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              If all child computations succeed, an array of results is passed to the success continuation.
+
+ If any child computation raises an exception, then the overall computation will trigger an
+ exception, and cancel the others.
+
+ The overall computation will respond to cancellation while executing the child computations.
+ If cancelled, the computation will cancel any remaining child computations but will still wait
+ for the other child computations to complete.
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  computations
+                </span>
+                :
+                <code><span><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span>&#32;<a href="../reference/fsharp-collections-seq-1.html">seq</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  A sequence of distinct computations to be parallelized.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<span>'T&#32;<a href="../reference/fsharp-core-array-1.html">array</a></span>&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs">
+                <p>
+                  A computation that returns an array of values from the sequence of input computations.
+                </p>
+              </dd>
+            </dl>
+            <h5 class="fsdocs-example-header">
+              Example
+            </h5>
+            <p class="fsdocs-example" id="parallel-1">
+              <div class="fsdocs-snippet"><pre class="fssnip highlighted"><code lang="fsharp"> <span class="k">let</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">primes</span> <span class="o">=</span> <span class="pn">[</span> <span class="n">2</span><span class="pn">;</span> <span class="n">3</span><span class="pn">;</span> <span class="n">5</span><span class="pn">;</span> <span class="n">7</span><span class="pn">;</span> <span class="n">10</span><span class="pn">;</span> <span class="n">11</span> <span class="pn">]</span>
+ <span class="k">let</span> <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="2" class="d">t</span> <span class="o">=</span>
+     <span class="pn">[</span> <span class="k">for</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="3" class="fn">i</span> <span class="k">in</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="4" class="id">primes</span> <span class="k">do</span>
+         <span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="5" class="k">async</span> <span class="pn">{</span>
+             <span class="k">do!</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="6" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="7" class="id">Sleep</span><span class="pn">(</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="8" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="9" class="id">Random</span><span class="pn">(</span><span class="pn">)</span><span class="pn">.</span><span class="id">Next</span><span class="pn">(</span><span class="n">1000</span><span class="pn">,</span> <span class="n">2000</span><span class="pn">)</span><span class="pn">)</span>
+
+             <span class="k">if</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="10" class="fn">i</span> <span class="o">%</span> <span class="n">2</span> <span class="o">&gt;</span> <span class="n">0</span> <span class="k">then</span>
+                 <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="11" class="fn">printn</span> <span class="s">$&quot;{</span><span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="12" class="fn">i</span><span class="s">}&quot;</span>
+                 <span class="k">return</span> <span class="k">true</span>
+             <span class="k">else</span>
+                 <span class="k">return</span> <span class="k">false</span>
+         <span class="pn">}</span>
+     <span class="pn">]</span>
+     <span class="o">|&gt;</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="13" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="14" class="id">Parallel</span>
+     <span class="o">|&gt;</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="15" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="16" class="id">StartAsTask</span>
+
+ <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="17" class="d">t</span><span class="pn">.</span><span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="18" class="id">Wait</span><span class="pn">(</span><span class="pn">)</span>
+ <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="19" class="fn">printn</span> <span class="s">$&quot;</span><span class="pf">%A</span><span class="s">{</span><span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="20" class="d">t</span><span class="pn">.</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="21" class="id">Result</span><span class="s">}&quot;</span>
+</code></pre></div>
+<div popover class="fsdocs-tip" id="fs1"><span class="k">val</span> <span class="fn">primes</span><span class="pn">:</span> <span class="vt">int</span> <span class="rt">list</span></div>
+<div popover class="fsdocs-tip" id="fs2"><span class="k">val</span> <span class="fn">t</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="vt">bool</span> <span class="rt">array</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs3"><span class="k">val</span> <span class="id">i</span><span class="pn">:</span> <span class="vt">int</span></div>
+<div popover class="fsdocs-tip" id="fs4"><span class="k">val</span> <span class="fn">async</span><span class="pn">:</span> <span class="rt">AsyncBuilder</span></div>
+<div popover class="fsdocs-tip" id="fs5">Multiple items<br /><span class="k">module</span> <span class="m">Async</span><br />from Microsoft.FSharp.Control<br /><br />--------------------<br /><span class="k">type</span> Async <span class="o">=</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AsBeginEnd</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">*</span> <span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitEvent</span><span class="pn">:</span> <span class="id">event</span><span class="pn">:</span> <span class="if">IEvent</span><span class="pn">&lt;</span><span class="ta">&#39;Del</span><span class="pn">,</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span> <span class="o">:&gt;</span> <span class="rt">Delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span><span class="pn">:</span> <span class="k">not null</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitIAsyncResult</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">iar</span><span class="pn">:</span> <span class="if">IAsyncResult</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitTask</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 1 overload<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitWaitHandle</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">waitHandle</span><span class="pn">:</span> <span class="rt">WaitHandle</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">CancelDefaultToken</span><span class="pn">:</span> <span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Catch</span><span class="pn">:</span> <span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">Choice</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">,</span><span class="rt">exn</span><span class="pn">&gt;</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Choice</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">FromBeginEnd</span><span class="pn">:</span> <span class="id">beginAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="id">endAction</span><span class="pn">:</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="k">type</span> Async<span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs6"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Sleep</span><span class="pn">:</span> <span class="id">dueTime</span><span class="pn">:</span> <span class="m">System.</span><span class="vt">TimeSpan</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Sleep</span><span class="pn">:</span> <span class="id">millisecondsDueTime</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs7"><span class="k">namespace</span> <span class="m">System</span></div>
+<div popover class="fsdocs-tip" id="fs8">Multiple items<br /><em>Represents a pseudo-random number generator, which is an algorithm that produces a sequence of numbers that meet certain statistical requirements for randomness.</em><br /><span class="k">type</span> <span class="rt">Random</span> <span class="o">=</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 1 overload<br />&#160;&#160;<span class="k">member</span> <span class="fn">GetHexString</span><span class="pn">:</span> <span class="id">stringLength</span><span class="pn">:</span> <span class="vt">int</span> <span class="o">*</span> <span class="pn">?</span><span class="id">lowercase</span><span class="pn">:</span> <span class="vt">bool</span> <span class="pn">-&gt;</span> <span class="rt">string</span> + 1 overload<br />&#160;&#160;<span class="k">member</span> <span class="fn">GetItems</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="id">choices</span><span class="pn">:</span> <span class="vt">ReadOnlySpan</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="o">*</span> <span class="id">length</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span> <span class="rt">array</span> + 2 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">GetString</span><span class="pn">:</span> <span class="id">choices</span><span class="pn">:</span> <span class="vt">ReadOnlySpan</span><span class="pn">&lt;</span><span class="vt">char</span><span class="pn">&gt;</span> <span class="o">*</span> <span class="id">length</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span> <span class="rt">string</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">Next</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="vt">int</span> + 2 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">NextBinaryFloat</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="ta">&#39;T</span> <span class="o">:&gt;</span> <span class="if">IBinaryFloatingPointIeee754</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">NextBytes</span><span class="pn">:</span> <span class="id">buffer</span><span class="pn">:</span> <span class="vt">byte</span> <span class="rt">array</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 1 overload<br />&#160;&#160;<span class="k">member</span> <span class="fn">NextDouble</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="vt">float</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">NextInt64</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="vt">int64</span> + 2 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">NextInteger</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="ta">&#39;T</span> <span class="o">:&gt;</span> <span class="if">IBinaryInteger</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="k">and</span> <span class="ta">&#39;T</span> <span class="o">:&gt;</span> <span class="if">IMinMaxValue</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span> + 2 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="m">System.</span><span class="rt">Random</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">Random</span><br /><span class="m">System.</span><span class="rt">Random</span><span class="pn">(</span><span class="id">Seed</span><span class="pn">:</span> <span class="vt">int</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">Random</span></div>
+<div popover class="fsdocs-tip" id="fs9"><span class="k">val</span> <span class="fn">printn</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="rt">unit</span></div>
+<div popover class="fsdocs-tip" id="fs10"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Parallel</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">array</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Parallel</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">maxDegreeOfParallelism</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">array</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs11"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">StartAsTask</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">taskCreationOptions</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="en">TaskCreationOptions</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs12"><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="rt">unit</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">timeout</span><span class="pn">:</span> <span class="m">System.</span><span class="vt">TimeSpan</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span><span class="pn">)</span> <span class="pn">:</span> <span class="rt">unit</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">timeout</span><span class="pn">:</span> <span class="m">System.</span><span class="vt">TimeSpan</span><span class="pn">,</span> <span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span><span class="pn">,</span> <span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span></div>
+<div popover class="fsdocs-tip" id="fs13"><em>Gets the result value of this Task`1.<br /><br />returns: The result value of this Task`1, which is of the same type as the task&#39;s type parameter.</em><br />property <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="prop">Result</span><span class="pn">:</span> <span class="vt">bool</span> <span class="rt">array</span> <span class="k">with</span> get</div>
+
+
+ This will print &quot;3&quot;, &quot;5&quot;, &quot;7&quot;, &quot;11&quot; (in any order) in 1-2 seconds and then [| false; true; true; true; false; true |].
+ 
+            </p>
+          </details>
+        </td>
+      </tr>
+      <tr>
+        <td class="fsdocs-member-usage">
+          <div>
+            <code data-fsdocs-tip="1924" data-fsdocs-tip-unique="1924">
+              <p>
+                <a id="Parallel-2">
+                  <a href="#Parallel-2">
+                    <code><span>Async.Parallel<span><span>(<span><span class="fsdocs-usage-param">computations,</span>&#32;<span class="fsdocs-usage-param">?maxDegreeOfParallelism</span></span>)</span></span></span></code>
+                  </a>
+                </a>
+              </p>
+            </code>
+            <div popover="" class="fsdocs-tip" id="1924">
+              <div class="member-tooltip">
+                <b>
+                  Async.Parallel
+                </b>
+                <br/>
+                <br/>
+                Parameters: 
+                <ul>
+                  <span>
+                    <b>
+                      computations
+                    </b>
+                    :
+                    <code><span><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span>&#32;<a href="../reference/fsharp-collections-seq-1.html">seq</a></span></code>
+                     - 
+                    A sequence of distinct computations to be parallelized.
+                  </span>
+                  <br/>
+                  <span>
+                    <b>
+                      ?maxDegreeOfParallelism
+                    </b>
+                    :
+                    <code><a href="../reference/fsharp-core-int.html">int</a></code>
+                     - 
+                    The maximum degree of parallelism in the parallel execution.
+                  </span>
+                  <br/>
+                </ul>
+                <br/>
+                <span>
+                  Returns: 
+                  <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<span>'T&#32;<a href="../reference/fsharp-core-array-1.html">array</a></span>&gt;</span></code>
+                </span>
+                A computation that returns an array of values from the sequence of input computations.
+                <br/>
+                Type parameters: 
+                &#39;T
+                <br/>
+              </div>
+            </div>
+          </div>
+        </td>
+        <td class="fsdocs-member-xmldoc">
+          <details>
+            <summary>
+              <div class="fsdocs-summary">
+                <div class="fsdocs-summary-contents">
+                  <p class="fsdocs-summary">
+                    Creates an asynchronous computation that executes all the given asynchronous computations,
+ initially queueing each as work items and using a fork/join pattern.
+                  </p>
+                </div>
+                <div class="icon-button-row">
+                  <a href="https://github.com/dotnet/fsharp//tree/master/src/FSharp.Core/async.fs#L1577-1577" class="fsdocs-source-link" title="Source on GitHub">
+                    <iconify-icon icon="ri:github-fill" height="24" width="24"></iconify-icon>
+                  </a>
+                  <div class="fsdocs-source-link" title="Copy signature (XML)" onclick="Clipboard_CopyTo('<see cref=\'M:Microsoft.FSharp.Control.FSharpAsync.Parallel``1\'/>')">
+                    <iconify-icon icon="bi:filetype-xml" height="24" width="24"></iconify-icon>
+                  </div>
+                  <div class="fsdocs-source-link" title="Copy signature (Markdown)" onclick="Clipboard_CopyTo('```cref:M:Microsoft.FSharp.Control.FSharpAsync.Parallel``1```')">
+                    <iconify-icon icon="bi:filetype-md" height="24" width="24"></iconify-icon>
+                  </div>
+                </div>
+              </div>
+            </summary>
+            <p class="fsdocs-remarks">
+              If all child computations succeed, an array of results is passed to the success continuation.
+
+ If any child computation raises an exception, then the overall computation will trigger an
+ exception, and cancel the others.
+
+ The overall computation will respond to cancellation while executing the child computations.
+ If cancelled, the computation will cancel any remaining child computations but will still wait
+ for the other child computations to complete.
+            </p>
+            <dl class="fsdocs-params">
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  computations
+                </span>
+                :
+                <code><span><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;'T&gt;</span>&#32;<a href="../reference/fsharp-collections-seq-1.html">seq</a></span></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  A sequence of distinct computations to be parallelized.
+                </p>
+              </dd>
+              <dt class="fsdocs-param">
+                <span class="fsdocs-param-name">
+                  ?maxDegreeOfParallelism
+                </span>
+                :
+                <code><a href="../reference/fsharp-core-int.html">int</a></code>
+              </dt>
+              <dd class="fsdocs-param-docs">
+                <p>
+                  The maximum degree of parallelism in the parallel execution.
+                </p>
+              </dd>
+            </dl>
+            <dl class="fsdocs-returns">
+              <dt>
+                <span class="fsdocs-return-name">
+                  Returns: 
+                </span>
+                <code><span><a href="../reference/fsharp-control-fsharpasync-1.html">Async</a>&lt;<span>'T&#32;<a href="../reference/fsharp-core-array-1.html">array</a></span>&gt;</span></code>
+              </dt>
+              <dd class="fsdocs-return-docs">
+                <p>
+                  A computation that returns an array of values from the sequence of input computations.
+                </p>
+              </dd>
+            </dl>
+            <h5 class="fsdocs-example-header">
+              Example
+            </h5>
+            <p class="fsdocs-example" id="parallel-2">
+              <div class="fsdocs-snippet"><pre class="fssnip highlighted"><code lang="fsharp"> <span class="k">let</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="1" class="id">primes</span> <span class="o">=</span> <span class="pn">[</span> <span class="n">2</span><span class="pn">;</span> <span class="n">3</span><span class="pn">;</span> <span class="n">5</span><span class="pn">;</span> <span class="n">7</span><span class="pn">;</span> <span class="n">10</span><span class="pn">;</span> <span class="n">11</span> <span class="pn">]</span>
+ <span class="k">let</span> <span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="2" class="id">computations</span> <span class="o">=</span>
+     <span class="pn">[</span> <span class="k">for</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="3" class="fn">i</span> <span class="k">in</span> <span data-fsdocs-tip="fs1" data-fsdocs-tip-unique="4" class="id">primes</span> <span class="k">do</span>
+         <span data-fsdocs-tip="fs4" data-fsdocs-tip-unique="5" class="k">async</span> <span class="pn">{</span>
+             <span class="k">do!</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="6" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs6" data-fsdocs-tip-unique="7" class="id">Sleep</span><span class="pn">(</span><span data-fsdocs-tip="fs7" data-fsdocs-tip-unique="8" class="id">System</span><span class="pn">.</span><span data-fsdocs-tip="fs8" data-fsdocs-tip-unique="9" class="id">Random</span><span class="pn">(</span><span class="pn">)</span><span class="pn">.</span><span class="id">Next</span><span class="pn">(</span><span class="n">1000</span><span class="pn">,</span> <span class="n">2000</span><span class="pn">)</span><span class="pn">)</span>
+
+             <span class="k">return</span>
+                 <span class="k">if</span> <span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="10" class="fn">i</span> <span class="o">%</span> <span class="n">2</span> <span class="o">&gt;</span> <span class="n">0</span> <span class="k">then</span>
+                     <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="11" class="fn">printn</span> <span class="s">$&quot;{</span><span data-fsdocs-tip="fs3" data-fsdocs-tip-unique="12" class="fn">i</span><span class="s">}&quot;</span>
+                     <span class="k">true</span>
+                 <span class="k">else</span>
+                     <span class="k">false</span>
+         <span class="pn">}</span> <span class="pn">]</span>
+
+ <span class="k">let</span> <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="13" class="d">t</span> <span class="o">=</span>
+     <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="14" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs11" data-fsdocs-tip-unique="15" class="id">Parallel</span><span class="pn">(</span><span data-fsdocs-tip="fs2" data-fsdocs-tip-unique="16" class="id">computations</span><span class="pn">,</span> <span class="fn">maxDegreeOfParallelism</span><span class="o">=</span><span class="n">3</span><span class="pn">)</span>
+     <span class="o">|&gt;</span> <span data-fsdocs-tip="fs5" data-fsdocs-tip-unique="17" class="rt">Async</span><span class="pn">.</span><span data-fsdocs-tip="fs12" data-fsdocs-tip-unique="18" class="id">StartAsTask</span>
+
+ <span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="19" class="d">t</span><span class="pn">.</span><span data-fsdocs-tip="fs13" data-fsdocs-tip-unique="20" class="id">Wait</span><span class="pn">(</span><span class="pn">)</span>
+ <span data-fsdocs-tip="fs9" data-fsdocs-tip-unique="21" class="fn">printn</span> <span class="s">$&quot;</span><span class="pf">%A</span><span class="s">{</span><span data-fsdocs-tip="fs10" data-fsdocs-tip-unique="22" class="d">t</span><span class="pn">.</span><span data-fsdocs-tip="fs14" data-fsdocs-tip-unique="23" class="id">Result</span><span class="s">}&quot;</span>
+</code></pre></div>
+<div popover class="fsdocs-tip" id="fs1"><span class="k">val</span> <span class="fn">primes</span><span class="pn">:</span> <span class="vt">int</span> <span class="rt">list</span></div>
+<div popover class="fsdocs-tip" id="fs2"><span class="k">val</span> <span class="fn">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span> <span class="rt">list</span></div>
+<div popover class="fsdocs-tip" id="fs3"><span class="k">val</span> <span class="id">i</span><span class="pn">:</span> <span class="vt">int</span></div>
+<div popover class="fsdocs-tip" id="fs4"><span class="k">val</span> <span class="fn">async</span><span class="pn">:</span> <span class="rt">AsyncBuilder</span></div>
+<div popover class="fsdocs-tip" id="fs5">Multiple items<br /><span class="k">module</span> <span class="m">Async</span><br />from Microsoft.FSharp.Control<br /><br />--------------------<br /><span class="k">type</span> Async <span class="o">=</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AsBeginEnd</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">(</span><span class="ta">&#39;Arg</span> <span class="pn">*</span> <span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Await</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitEvent</span><span class="pn">:</span> <span class="id">event</span><span class="pn">:</span> <span class="if">IEvent</span><span class="pn">&lt;</span><span class="ta">&#39;Del</span><span class="pn">,</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">(</span><span class="k">requires</span> <span class="k">delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span> <span class="o">:&gt;</span> <span class="rt">Delegate</span> <span class="k">and</span> <span class="ta">&#39;Del</span><span class="pn">:</span> <span class="k">not null</span><span class="pn">)</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitIAsyncResult</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">iar</span><span class="pn">:</span> <span class="if">IAsyncResult</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitTask</span><span class="pn">:</span> <span class="id">task</span><span class="pn">:</span> <span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 1 overload<br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">AwaitWaitHandle</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="id">waitHandle</span><span class="pn">:</span> <span class="rt">WaitHandle</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="vt">bool</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">CancelDefaultToken</span><span class="pn">:</span> <span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Catch</span><span class="pn">:</span> <span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">Choice</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">,</span><span class="rt">exn</span><span class="pn">&gt;</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">Choice</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">option</span><span class="pn">&gt;</span><br />&#160;&#160;<span class="k">static</span> <span class="k">member</span> <span class="fn">FromBeginEnd</span><span class="pn">:</span> <span class="id">beginAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">AsyncCallback</span> <span class="pn">*</span> <span class="rt">objnull</span> <span class="pn">-&gt;</span> <span class="if">IAsyncResult</span><span class="pn">)</span> <span class="pn">*</span> <span class="id">endAction</span><span class="pn">:</span> <span class="pn">(</span><span class="if">IAsyncResult</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><span class="pn">)</span> <span class="pn">*</span> <span class="pn">?</span><span class="id">cancelAction</span><span class="pn">:</span> <span class="pn">(</span><span class="rt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span><span class="pn">)</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> + 3 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="k">type</span> Async<span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs6"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Sleep</span><span class="pn">:</span> <span class="id">dueTime</span><span class="pn">:</span> <span class="m">System.</span><span class="vt">TimeSpan</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Sleep</span><span class="pn">:</span> <span class="id">millisecondsDueTime</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="rt">unit</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs7"><span class="k">namespace</span> <span class="m">System</span></div>
+<div popover class="fsdocs-tip" id="fs8">Multiple items<br /><em>Represents a pseudo-random number generator, which is an algorithm that produces a sequence of numbers that meet certain statistical requirements for randomness.</em><br /><span class="k">type</span> <span class="rt">Random</span> <span class="o">=</span><br />&#160;&#160;<span class="k">new</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 1 overload<br />&#160;&#160;<span class="k">member</span> <span class="fn">GetHexString</span><span class="pn">:</span> <span class="id">stringLength</span><span class="pn">:</span> <span class="vt">int</span> <span class="o">*</span> <span class="pn">?</span><span class="id">lowercase</span><span class="pn">:</span> <span class="vt">bool</span> <span class="pn">-&gt;</span> <span class="rt">string</span> + 1 overload<br />&#160;&#160;<span class="k">member</span> <span class="fn">GetItems</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="id">choices</span><span class="pn">:</span> <span class="vt">ReadOnlySpan</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="o">*</span> <span class="id">length</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span> <span class="rt">array</span> + 2 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">GetString</span><span class="pn">:</span> <span class="id">choices</span><span class="pn">:</span> <span class="vt">ReadOnlySpan</span><span class="pn">&lt;</span><span class="vt">char</span><span class="pn">&gt;</span> <span class="o">*</span> <span class="id">length</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span> <span class="rt">string</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">Next</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="vt">int</span> + 2 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">NextBinaryFloat</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="ta">&#39;T</span> <span class="o">:&gt;</span> <span class="if">IBinaryFloatingPointIeee754</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">NextBytes</span><span class="pn">:</span> <span class="id">buffer</span><span class="pn">:</span> <span class="vt">byte</span> <span class="rt">array</span> <span class="pn">-&gt;</span> <span class="rt">unit</span> + 1 overload<br />&#160;&#160;<span class="k">member</span> <span class="fn">NextDouble</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="vt">float</span><br />&#160;&#160;<span class="k">member</span> <span class="fn">NextInt64</span><span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="vt">int64</span> + 2 overloads<br />&#160;&#160;<span class="k">member</span> <span class="fn">NextInteger</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="pn">(</span><span class="k">requires</span> <span class="ta">&#39;T</span> <span class="o">:&gt;</span> <span class="if">IBinaryInteger</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="k">and</span> <span class="ta">&#39;T</span> <span class="o">:&gt;</span> <span class="if">IMinMaxValue</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span><span class="pn">)</span><span class="pn">&gt;</span> <span class="pn">:</span> <span class="vt">unit</span> <span class="pn">-&gt;</span> <span class="ta">&#39;T</span> + 2 overloads<br />&#160;&#160;<span class="pn">...</span><br /><br />--------------------<br /><span class="m">System.</span><span class="rt">Random</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">Random</span><br /><span class="m">System.</span><span class="rt">Random</span><span class="pn">(</span><span class="id">Seed</span><span class="pn">:</span> <span class="vt">int</span><span class="pn">)</span> <span class="pn">:</span> <span class="m">System.</span><span class="rt">Random</span></div>
+<div popover class="fsdocs-tip" id="fs9"><span class="k">val</span> <span class="fn">printn</span><span class="pn">:</span> <span class="id">value</span><span class="pn">:</span> <span class="ta">&#39;T</span> <span class="pn">-&gt;</span> <span class="rt">unit</span></div>
+<div popover class="fsdocs-tip" id="fs10"><span class="k">val</span> <span class="fn">t</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="vt">bool</span> <span class="rt">array</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs11"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Parallel</span><span class="pn">:</span> <span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">-&gt;</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">array</span><span class="pn">&gt;</span><br /><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">Parallel</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computations</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="rt">seq</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">maxDegreeOfParallelism</span><span class="pn">:</span> <span class="vt">int</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span> <span class="rt">array</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs12"><span class="k">static</span> <span class="k">member</span> <span class="rt">Async</span><span class="pn">.</span><span class="fn">StartAsTask</span><span class="pn">:</span><br />&#160;&#160;&#160;&#160;<span class="id">computation</span><span class="pn">:</span> <span class="rt">Async</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">taskCreationOptions</span><span class="pn">:</span> <span class="m">System.Threading.Tasks.</span><span class="en">TaskCreationOptions</span> <span class="pn">*</span><br />&#160;&#160;&#160;&#160;<span class="pn">?</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span> <span class="pn">-&gt;</span><br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;<span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">&lt;</span><span class="ta">&#39;T</span><span class="pn">&gt;</span></div>
+<div popover class="fsdocs-tip" id="fs13"><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="pn">)</span> <span class="pn">:</span> <span class="rt">unit</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">timeout</span><span class="pn">:</span> <span class="m">System.</span><span class="vt">TimeSpan</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span><span class="pn">)</span> <span class="pn">:</span> <span class="rt">unit</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">timeout</span><span class="pn">:</span> <span class="m">System.</span><span class="vt">TimeSpan</span><span class="pn">,</span> <span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span><br /><span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="fn">Wait</span><span class="pn">(</span><span class="id">millisecondsTimeout</span><span class="pn">:</span> <span class="vt">int</span><span class="pn">,</span> <span class="id">cancellationToken</span><span class="pn">:</span> <span class="m">System.Threading.</span><span class="vt">CancellationToken</span><span class="pn">)</span> <span class="pn">:</span> <span class="vt">bool</span></div>
+<div popover class="fsdocs-tip" id="fs14"><em>Gets the result value of this Task`1.<br /><br />returns: The result value of this Task`1, which is of the same type as the task&#39;s type parameter.</em><br />property <span class="m">System.Threading.Tasks.</span><span class="rt">Task</span><span class="pn">.</span><span class="prop">Result</span><span class="pn">:</span> <span class="vt">bool</span> <span class="rt">array</span> <span class="k">with</span> get</div>
+
+
+ This will print &quot;3&quot;, &quot;5&quot; (in any order) in 1-2 seconds, and then &quot;7&quot;, &quot;11&quot; (in any order) in 1-2 more seconds and then
+ [| false; true; true; true; false; true |].
+ 
+            </p>
+          </details>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+        
+    </div>
+</main>
+<aside id="fsdocs-page-menu">
+    <p id="on-this-page">On this page</p>
+    <ul>
+  <li class="level-2" data-fsdocs-heading="1">
+    <a href="#fsharp-control-fsharpasync-parallel-overloads" title="Async.Parallel">
+      Async.Parallel
+    </a>
+  </li>
+</ul><style>
+body { timeline-scope: --fsdocs-heading-1, --fsdocs-main; }
+#content [data-fsdocs-heading="1"] { view-timeline-name: --fsdocs-heading-1; }
+#fsdocs-page-menu [data-fsdocs-heading="1"] { animation-timeline: --fsdocs-heading-1, --fsdocs-main; }
+body:has(#content [data-fsdocs-heading="1"]:is(:focus, .fsdocs-hotkey-focus)) #fsdocs-page-menu [data-fsdocs-heading="1"] { --fsdocs-toc-focused: 1; }
+</style>
+</aside>
+<dialog>
+    <input type="search" placeholder="Search docs" />
+    <div class="results">
+        <ul></ul>
+        <p class="empty">Type something to start searching.</p>
+    </div>
+</dialog>
+<script type="module" src="../content/fsdocs-tips.js"></script>
+<script type="module" src="../content/fsdocs-theme-toggle.js"></script>
+<script type="module" src="../content/fsdocs-details-toggle.js"></script>
+<script type="module" src="../content/fsdocs-theme.js"></script>
+<script type="module" src="../content/fsdocs-search.js"></script>
+<script type="module" src="../content/fsdocs-copy-button.js"></script>
+<script type="module" src="../content/fsdocs-hotkeys.js"></script>
+
+</body>
+</html>
